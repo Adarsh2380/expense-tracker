@@ -31,5 +31,4 @@ if __name__ == "__main__":
     db = get_db()
     db.execute("CREATE TABLE IF NOT EXISTS expenses (id INTEGER PRIMARY KEY, title TEXT, amount REAL, category TEXT)")
     db.commit()
-    if __name__ == "__main__":
     app.run()
