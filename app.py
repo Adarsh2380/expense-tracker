@@ -8,6 +8,11 @@ def get_db():
     conn.row_factory = sqlite3.Row
     return conn
 
+def init_db():
+    db = get_db()
+    db.execute("CREATE TABLE IF NOT EXISTS expenses (id INTEGER PRIMARY KEY, title TEXT, amount REAL, category TEXT)")
+    db.commit()
+
 @app.route("/")
 def index():
     db = get_db()
@@ -27,8 +32,7 @@ def add():
     db.commit()
     return redirect("/")
 
+init_db()
+
 if __name__ == "__main__":
-    db = get_db()
-    db.execute("CREATE TABLE IF NOT EXISTS expenses (id INTEGER PRIMARY KEY, title TEXT, amount REAL, category TEXT)")
-    db.commit()
     app.run()
